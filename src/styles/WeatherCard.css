@@ -1,0 +1,337 @@
+/* =========================================================
+   WEATHER CARD
+========================================================= */
+
+.weather-card {
+  width: 100%;
+
+  max-width: 700px;
+
+  margin: 20px auto;
+
+  padding: 22px 28px;
+
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.18);
+
+  color: #111;
+}
+
+
+/* =========================================================
+   WEATHER TITLE
+========================================================= */
+
+.weather-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+
+.weather-title h2 {
+  margin: 0;
+
+  color: #111;
+
+  font-size: 26px;
+
+  font-weight: bold;
+}
+
+
+.weather-main-icon {
+  font-size: 30px;
+}
+
+
+/* =========================================================
+   WEATHER CONTENT
+========================================================= */
+
+.weather-content {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 25px;
+}
+
+
+/* =========================================================
+   TEMPERATURE
+========================================================= */
+
+.weather-temperature-section {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.weather-label {
+  color: #666;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+.weather-temperature {
+  color: #063f79;
+
+  font-size: 38px;
+
+  font-weight: bold;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   WEATHER CONDITION
+========================================================= */
+
+.weather-condition {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  text-align: right;
+}
+
+
+.condition-icon {
+  font-size: 38px;
+}
+
+
+.condition-text {
+  margin: 0;
+
+  color: #222;
+
+  font-size: 17px;
+
+  font-weight: bold;
+}
+
+
+.precipitation {
+  margin: 5px 0 0;
+
+  color: #555;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.weather-loading {
+  padding: 20px 0;
+
+  text-align: center;
+}
+
+
+.weather-loading p {
+  margin: 0;
+
+  color: #555;
+
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.weather-error {
+  text-align: center;
+
+  padding: 10px;
+}
+
+
+.weather-error p {
+  margin: 0 0 10px;
+
+  color: #777;
+}
+
+
+.weather-retry-btn {
+  border: none;
+
+  background: #063f79;
+
+  color: white;
+
+  padding: 8px 18px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+
+.weather-retry-btn:hover {
+  background: #052f5d;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .weather-card {
+    padding: 20px;
+  }
+
+
+  .weather-title h2 {
+    font-size: 22px;
+  }
+
+
+  .weather-temperature {
+    font-size: 34px;
+  }
+
+
+  .condition-icon {
+    font-size: 32px;
+  }
+
+
+  .condition-text {
+    font-size: 15px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .weather-card {
+    width: 100%;
+
+    padding: 18px 20px;
+
+    margin: 0;
+
+    border-radius: 18px;
+  }
+
+
+  .weather-title {
+    gap: 8px;
+
+    margin-bottom: 15px;
+  }
+
+
+  .weather-title h2 {
+    font-size: 21px;
+  }
+
+
+  .weather-main-icon {
+    font-size: 25px;
+  }
+
+
+  .weather-content {
+    gap: 15px;
+  }
+
+
+  .weather-temperature {
+    font-size: 30px;
+  }
+
+
+  .condition-icon {
+    font-size: 30px;
+  }
+
+
+  .condition-text {
+    font-size: 14px;
+  }
+
+
+  .precipitation {
+    font-size: 12px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .weather-card {
+    padding: 16px;
+  }
+
+
+  .weather-title h2 {
+    font-size: 19px;
+  }
+
+
+  .weather-content {
+    gap: 8px;
+  }
+
+
+  .weather-temperature {
+    font-size: 27px;
+  }
+
+
+  .condition-icon {
+    font-size: 27px;
+  }
+
+
+  .condition-text {
+    font-size: 13px;
+  }
+
+}

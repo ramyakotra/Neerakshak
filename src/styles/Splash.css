@@ -1,0 +1,50 @@
+.splash-container {
+    height: 100vh;
+    background-image: url("../assets/images/homebackground.jpg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-section {
+    text-align: center;
+}
+
+.logo-image {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.logo-text {
+    color: #063f79;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.tagline {
+    color: rgb(5, 54, 177);
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.start-btn {
+    margin-top: 60px;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 40px;
+    background: white;
+    color: #0b4ea2;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+}

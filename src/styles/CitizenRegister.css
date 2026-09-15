@@ -1,0 +1,73 @@
+.citizen-login -container {
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.register-container h1 {
+  text-align: center;
+  color: #063f79;
+  margin-bottom: 25px;
+}
+
+.register-container input,
+.register-container select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.register-container input:focus,
+.register-container select:focus {
+  outline: none;
+  border: 2px solid #1976d2;
+}
+
+.register-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #1976d2;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.register-btn:hover {
+  background: #1565c0;
+}
+
+.error-input {
+  border: 2px solid red !important;
+}
+
+.error-text {
+  color: red;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 20px;
+  color: #ece6e6;
+}
+
+.login-link span {
+  color: #d0e2f5;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-link span:hover {
+  text-decoration: underline;
+}

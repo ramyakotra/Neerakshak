@@ -1,0 +1,45 @@
+.menu-card{
+    margin-top:20px;
+    background:white;
+    border-radius:18px;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,.12);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.menu-card:hover{
+    transform:translateY(-2px);
+}
+
+.menu-icon{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#E8F4FF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+}
+
+.menu-content h3{
+    color:#0b4ea2;
+    margin-bottom:5px;
+}
+
+.menu-content p{
+    color:#666;
+    font-size:14px;
+}
+.menu-card {
+    cursor: pointer;
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+    transition: 0.3s;
+}

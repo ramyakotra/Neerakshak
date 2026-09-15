@@ -1,0 +1,680 @@
+/* =========================================================
+   ADMIN CONTAINER
+========================================================= */
+
+.admin-container {
+  min-height: 100vh;
+  padding: 30px 25px 50px;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   ADMIN HEADER
+========================================================= */
+
+.admin-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-title-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-title-icon {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 16px;
+
+  background: #063f79;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 25px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.admin-title-section h1 {
+  margin: 0;
+  color: white;
+  font-size: 32px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.admin-title-section p {
+  margin: 5px 0 0;
+  color: white;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.admin-refresh-btn {
+  border: none;
+  background: white;
+  color: #063f79;
+
+  padding: 11px 18px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  transition: 0.2s;
+}
+
+.admin-refresh-btn:hover {
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.admin-stats {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 18px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.96);
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+
+  transition: 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+}
+
+.stat-card span {
+  display: block;
+
+  color: #777;
+
+  font-size: 13px;
+
+  margin-bottom: 5px;
+}
+
+.stat-card strong {
+  display: block;
+
+  color: #063f79;
+
+  font-size: 26px;
+}
+
+.total-stat .stat-icon {
+  background: #e5f0ff;
+  color: #063f79;
+}
+
+.pending-stat .stat-icon {
+  background: #fff3df;
+  color: #e58a00;
+}
+
+.progress-stat .stat-icon {
+  background: #fff8d9;
+  color: #d4a000;
+}
+
+.resolved-stat .stat-icon {
+  background: #e4f8e9;
+  color: #24913c;
+}
+
+
+/* =========================================================
+   COMPLAINT SECTION
+========================================================= */
+
+.complaints-section {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.complaints-section-header {
+  background: rgba(255, 255, 255, 0.96);
+
+  padding: 20px 22px;
+
+  border-radius: 18px 18px 0 0;
+}
+
+.complaints-section-header h2 {
+  margin: 0;
+
+  color: #063f79;
+
+  font-size: 24px;
+}
+
+.complaints-section-header p {
+  margin: 5px 0 0;
+
+  color: #777;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+.admin-filters {
+  background: rgba(255, 255, 255, 0.96);
+
+  padding: 15px 22px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.admin-search-box {
+  flex: 1;
+
+  min-width: 200px;
+
+  height: 44px;
+
+  border: 1px solid #d6d6d6;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 13px;
+
+  box-sizing: border-box;
+
+  background: white;
+}
+
+.admin-search-box svg {
+  color: #777;
+
+  margin-right: 9px;
+}
+
+.admin-search-box input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  font-size: 14px;
+
+  background: transparent;
+}
+
+.admin-status-filter {
+  height: 44px;
+
+  padding: 0 13px;
+
+  border: 1px solid #d6d6d6;
+
+  border-radius: 10px;
+
+  background: white;
+
+  color: #333;
+
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+.clear-filter-btn {
+  height: 44px;
+
+  padding: 0 16px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #063f79;
+
+  color: white;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   COMPLAINT LIST
+========================================================= */
+
+.admin-complaints-list {
+  background: rgba(255, 255, 255, 0.92);
+
+  padding: 20px;
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+
+  border-radius: 0 0 18px 18px;
+}
+
+
+/* =========================================================
+   COMPLAINT CARD
+========================================================= */
+
+.admin-card {
+  background: white;
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.1);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.admin-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 9px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   CARD TOP
+========================================================= */
+
+.admin-card-top {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 12px;
+}
+
+.admin-card-top h3 {
+  margin: 0 0 7px;
+
+  color: #063f79;
+
+  font-size: 20px;
+}
+
+.complaint-location {
+  margin: 0;
+
+  color: #666;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+.admin-status-badge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  font-weight: bold;
+
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: #fff0d6 !important;
+  color: #d77900 !important;
+}
+
+.status-progress {
+  background: #fff7c7 !important;
+  color: #a88400 !important;
+}
+
+.status-resolved {
+  background: #dff5e4 !important;
+  color: #24853b !important;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.complaint-description {
+  margin: 0 0 15px;
+
+  color: #555;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.admin-image-wrapper {
+  width: 100%;
+
+  height: 190px;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  margin-bottom: 15px;
+
+  background: #f2f2f2;
+}
+
+.admin-complaint-image {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+
+/* =========================================================
+   STATUS SECTION
+========================================================= */
+
+.status-section {
+  padding-top: 14px;
+
+  border-top: 1px solid #eeeeee;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.status-section label {
+  color: #063f79;
+
+  font-size: 14px;
+
+  font-weight: bold;
+}
+
+.status-select {
+  min-width: 135px;
+
+  padding: 8px 10px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  outline: none;
+}
+
+
+/* =========================================================
+   VIEW DETAILS
+========================================================= */
+
+.view-details-text {
+  margin-top: 14px;
+
+  padding-top: 12px;
+
+  border-top: 1px solid #eeeeee;
+
+  color: #063f79;
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  text-align: right;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.admin-empty-state {
+  background: rgba(255, 255, 255, 0.96);
+
+  padding: 60px 20px;
+
+  text-align: center;
+
+  border-radius: 0 0 18px 18px;
+}
+
+.empty-icon {
+  font-size: 48px;
+
+  margin-bottom: 10px;
+}
+
+.admin-empty-state h3 {
+  margin: 0 0 7px;
+
+  color: #063f79;
+
+  font-size: 20px;
+}
+
+.admin-empty-state p {
+  margin: 0;
+
+  color: #777;
+
+  font-size: 14px;
+}
+
+.empty-clear-btn {
+  margin-top: 18px;
+
+  border: none;
+
+  background: #063f79;
+
+  color: white;
+
+  padding: 10px 18px;
+
+  border-radius: 9px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-complaints-list {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .admin-container {
+    padding: 20px 15px 40px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .admin-title-section h1 {
+    font-size: 25px;
+  }
+
+  .admin-title-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .admin-refresh-btn {
+    width: 100%;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .admin-filters {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .admin-search-box {
+    width: 100%;
+  }
+
+  .admin-status-filter {
+    width: 100%;
+  }
+
+  .clear-filter-btn {
+    width: 100%;
+  }
+
+  .admin-complaints-list {
+    padding: 12px;
+  }
+
+  .admin-card {
+    padding: 16px;
+  }
+
+  .admin-card-top {
+    flex-direction: column;
+  }
+
+  .admin-status-badge {
+    align-self: flex-start;
+  }
+
+  .status-section {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .status-select {
+    width: 100%;
+  }
+
+}

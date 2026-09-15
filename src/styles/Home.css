@@ -1,0 +1,447 @@
+/* =========================================================
+   HOME PAGE
+========================================================= */
+
+.home-container {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+
+  margin: 0 auto;
+
+  padding: 30px 32px 110px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TOP SECTION
+   Desktop / Laptop:
+   Welcome LEFT
+   Weather RIGHT
+========================================================= */
+
+.home-top-section {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.45fr)
+    minmax(0, 1fr);
+
+  gap: 24px;
+
+  align-items: stretch;
+
+  margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   WELCOME CARD
+========================================================= */
+
+.greeting-card {
+  width: 100%;
+  min-height: 165px;
+
+  box-sizing: border-box;
+
+  padding: 32px;
+
+  border-radius: 28px;
+
+  background: linear-gradient(
+    135deg,
+    #1686df,
+    #3fa8ed
+  );
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.18);
+
+  display: flex;
+
+  align-items: center;
+}
+
+
+.greeting-content {
+  width: 100%;
+}
+
+
+.greeting-card h1 {
+  margin: 0 0 12px;
+
+  color: white;
+
+  font-size: clamp(30px, 3vw, 42px);
+
+  font-weight: 700;
+
+  line-height: 1.2;
+}
+
+
+.greeting-card p {
+  margin: 0;
+
+  color: white;
+
+  font-size: clamp(16px, 1.5vw, 20px);
+
+  line-height: 1.5;
+
+  opacity: 0.98;
+}
+
+
+/* =========================================================
+   WEATHER WRAPPER
+========================================================= */
+
+.home-weather-wrapper {
+  width: 100%;
+
+  min-width: 0;
+
+  display: flex;
+
+  align-items: stretch;
+}
+
+
+.home-weather-wrapper .weather-card {
+  width: 100%;
+
+  max-width: none;
+
+  height: 100%;
+
+  margin: 0;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+
+/* =========================================================
+   EMERGENCY CARD
+========================================================= */
+
+.emergency-card {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  margin: 0 auto 25px;
+
+  padding: 25px 30px;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.18);
+
+  text-align: center;
+
+  border: 1px solid rgba(214, 40, 40, 0.08);
+}
+
+
+/* =========================================================
+   EMERGENCY ICON
+========================================================= */
+
+.emergency-icon {
+  font-size: 34px;
+
+  margin-bottom: 3px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   EMERGENCY TITLE
+========================================================= */
+
+.emergency-card h2 {
+  margin: 7px 0 7px;
+
+  color: #d62828;
+
+  font-size: 26px;
+}
+
+
+/* =========================================================
+   EMERGENCY DESCRIPTION
+========================================================= */
+
+.emergency-card p {
+  margin: 0 0 15px;
+
+  color: #555;
+
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   SOS BUTTON
+========================================================= */
+
+.sos-btn {
+  border: none;
+
+  background: #d62828;
+
+  color: white;
+
+  padding: 12px 30px;
+
+  border-radius: 30px;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  box-shadow:
+    0 5px 14px rgba(214, 40, 40, 0.25);
+}
+
+
+.sos-btn:hover {
+  background: #b71c1c;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 18px rgba(183, 28, 28, 0.3);
+}
+
+
+.sos-btn:active {
+  transform: scale(0.97);
+}
+
+
+/* =========================================================
+   EMERGENCY NOTE
+========================================================= */
+
+.emergency-note {
+  display: block;
+
+  margin-top: 11px;
+
+  color: #777;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .home-container {
+    padding: 25px 22px 105px;
+  }
+
+
+  .home-top-section {
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+
+  .greeting-card {
+    min-height: 150px;
+
+    padding: 25px;
+  }
+
+
+  .greeting-card h1 {
+    font-size: 30px;
+  }
+
+
+  .greeting-card p {
+    font-size: 15px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   Welcome TOP
+   Weather BELOW
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .home-container {
+    padding: 18px 15px 100px;
+  }
+
+
+  .home-top-section {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+
+    margin-bottom: 18px;
+  }
+
+
+  .greeting-card {
+    min-height: auto;
+
+    padding: 25px 22px;
+
+    border-radius: 22px;
+
+    text-align: left;
+  }
+
+
+  .greeting-card h1 {
+    font-size: 28px;
+
+    margin-bottom: 8px;
+  }
+
+
+  .greeting-card p {
+    font-size: 14px;
+
+    line-height: 1.4;
+  }
+
+
+  .home-weather-wrapper {
+    width: 100%;
+  }
+
+
+  .home-weather-wrapper .weather-card {
+    min-height: auto;
+
+    margin: 0;
+  }
+
+
+  .emergency-card {
+    padding: 21px 18px;
+
+    border-radius: 20px;
+  }
+
+
+  .emergency-icon {
+    font-size: 30px;
+  }
+
+
+  .emergency-card h2 {
+    font-size: 23px;
+  }
+
+
+  .emergency-card p {
+    font-size: 14px;
+  }
+
+
+  .sos-btn {
+    width: 100%;
+
+    max-width: 280px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .home-container {
+    padding-left: 12px;
+
+    padding-right: 12px;
+  }
+
+
+  .greeting-card {
+    padding: 22px 18px;
+  }
+
+
+  .greeting-card h1 {
+    font-size: 25px;
+  }
+
+
+  .greeting-card p {
+    font-size: 13px;
+  }
+
+
+  .emergency-card {
+    padding: 18px 15px;
+  }
+
+
+  .emergency-icon {
+    font-size: 28px;
+  }
+
+
+  .emergency-card h2 {
+    font-size: 21px;
+  }
+
+
+  .sos-btn {
+    font-size: 15px;
+
+    padding: 11px 20px;
+  }
+
+
+  .emergency-note {
+    font-size: 11px;
+  }
+
+}
