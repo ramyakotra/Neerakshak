@@ -32,6 +32,11 @@ const complaintSchema = new mongoose.Schema(
       type: String,
       default: "Pending",
     },
+
+    archived: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

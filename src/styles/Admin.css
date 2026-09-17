@@ -678,3 +678,24 @@
   }
 
 }
+
+.remove-complaint-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 15px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #d32f2f;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-complaint-btn:hover {
+  background: #b71c1c;
+}

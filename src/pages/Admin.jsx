@@ -8,6 +8,7 @@ import {
   FaSearch,
   FaClipboardList,
   FaCheckCircle,
+  FaTrash,
 } from "react-icons/fa";
 
 import { MdPendingActions } from "react-icons/md";
@@ -31,7 +32,9 @@ function Admin() {
     fetchComplaints(token);
   }, [navigate]);
 
-  const fetchComplaints = async (token = sessionStorage.getItem("adminToken")) => {
+  const fetchComplaints = async (
+    token = sessionStorage.getItem("adminToken")
+  ) => {
     if (!token) {
       navigate("/admin-login", { replace: true });
       return;
@@ -51,7 +54,10 @@ function Admin() {
     } catch (error) {
       console.error("❌ Error fetching complaints:", error);
 
-      if (error.response?.status === 401 || error.response?.status === 403) {
+      if (
+        error.response?.status === 401 ||
+        error.response?.status === 403
+      ) {
         sessionStorage.removeItem("adminToken");
         sessionStorage.removeItem("admin");
         navigate("/admin-login", { replace: true });
@@ -97,12 +103,68 @@ function Admin() {
     } catch (error) {
       console.error("❌ Status update failed:", error);
 
-      if (error.response?.status === 401 || error.response?.status === 403) {
+      if (
+        error.response?.status === 401 ||
+        error.response?.status === 403
+      ) {
         sessionStorage.removeItem("adminToken");
         sessionStorage.removeItem("admin");
         navigate("/admin-login", { replace: true });
       } else {
         alert("Failed to update complaint status.");
+      }
+    }
+  };
+
+  const archiveComplaint = async (id) => {
+    const token = sessionStorage.getItem("adminToken");
+
+    if (!token) {
+      navigate("/admin-login", { replace: true });
+      return;
+    }
+
+    const confirmed = window.confirm(
+      "Remove this resolved complaint from the Admin Dashboard?"
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      const response = await axios.put(
+        `http://localhost:5000/api/complaints/${id}/archive`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      console.log("✅ Complaint archived:", response.data);
+
+      setComplaints((currentComplaints) =>
+        currentComplaints.filter(
+          (complaint) => complaint._id !== id
+        )
+      );
+    } catch (error) {
+      console.error("❌ Complaint archive failed:", error);
+
+      if (
+        error.response?.status === 401 ||
+        error.response?.status === 403
+      ) {
+        sessionStorage.removeItem("adminToken");
+        sessionStorage.removeItem("admin");
+        navigate("/admin-login", { replace: true });
+      } else {
+        alert(
+          error.response?.data?.message ||
+            "Failed to remove complaint."
+        );
       }
     }
   };
@@ -121,6 +183,25 @@ function Admin() {
     }
 
     return "";
+  };
+
+  const getImageUrl = (image) => {
+    if (!image) {
+      return "";
+    }
+
+    if (
+      image.startsWith("http://") ||
+      image.startsWith("https://")
+    ) {
+      return image;
+    }
+
+    if (image.startsWith("/")) {
+      return `http://localhost:5000${image}`;
+    }
+
+    return `http://localhost:5000/uploads/${image}`;
   };
 
   const totalComplaints = complaints.length;
@@ -162,11 +243,7 @@ function Admin() {
 
   return (
     <div className="admin-container">
-
-      {/* ================= HEADER ================= */}
-
       <div className="admin-header">
-
         <div className="admin-title-section">
           <div className="admin-title-icon">
             <FaUser />
@@ -184,14 +261,9 @@ function Admin() {
         >
           ↻ Refresh
         </button>
-
       </div>
 
-
-      {/* ================= STATISTICS ================= */}
-
       <div className="admin-stats">
-
         <div className="stat-card total-stat">
           <div className="stat-icon">
             <FaClipboardList />
@@ -202,7 +274,6 @@ function Admin() {
             <strong>{totalComplaints}</strong>
           </div>
         </div>
-
 
         <div className="stat-card pending-stat">
           <div className="stat-icon">
@@ -215,7 +286,6 @@ function Admin() {
           </div>
         </div>
 
-
         <div className="stat-card progress-stat">
           <div className="stat-icon">
             <IoTime />
@@ -227,7 +297,6 @@ function Admin() {
           </div>
         </div>
 
-
         <div className="stat-card resolved-stat">
           <div className="stat-icon">
             <FaCheckCircle />
@@ -238,16 +307,10 @@ function Admin() {
             <strong>{resolvedComplaints}</strong>
           </div>
         </div>
-
       </div>
 
-
-      {/* ================= COMPLAINT SECTION ================= */}
-
       <div className="complaints-section">
-
         <div className="complaints-section-header">
-
           <div>
             <h2>All Complaints</h2>
 
@@ -256,16 +319,10 @@ function Admin() {
               {filteredComplaints.length !== 1 ? "s" : ""} found
             </p>
           </div>
-
         </div>
 
-
-        {/* ================= SEARCH + FILTER ================= */}
-
         <div className="admin-filters">
-
           <div className="admin-search-box">
-
             <FaSearch />
 
             <input
@@ -274,33 +331,18 @@ function Admin() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
-
           </div>
-
 
           <select
             className="admin-status-filter"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
           >
-            <option value="All">
-              All Status
-            </option>
-
-            <option value="Pending">
-              Pending
-            </option>
-
-            <option value="In Progress">
-              In Progress
-            </option>
-
-            <option value="Resolved">
-              Resolved
-            </option>
-
+            <option value="All">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
           </select>
-
 
           {(searchTerm || statusFilter !== "All") && (
             <button
@@ -310,45 +352,23 @@ function Admin() {
               Clear
             </button>
           )}
-
         </div>
 
-
-        {/* ================= COMPLAINT LIST ================= */}
-
         {complaints.length === 0 ? (
-
           <div className="admin-empty-state">
+            <div className="empty-icon">📋</div>
 
-            <div className="empty-icon">
-              📋
-            </div>
+            <h3>No complaints yet</h3>
 
-            <h3>
-              No complaints yet
-            </h3>
-
-            <p>
-              Citizen complaints will appear here.
-            </p>
-
+            <p>Citizen complaints will appear here.</p>
           </div>
-
         ) : filteredComplaints.length === 0 ? (
-
           <div className="admin-empty-state">
+            <div className="empty-icon">🔍</div>
 
-            <div className="empty-icon">
-              🔍
-            </div>
+            <h3>No matching complaints</h3>
 
-            <h3>
-              No matching complaints
-            </h3>
-
-            <p>
-              Try changing your search or filter.
-            </p>
+            <p>Try changing your search or filter.</p>
 
             <button
               className="empty-clear-btn"
@@ -356,15 +376,10 @@ function Admin() {
             >
               Clear Filters
             </button>
-
           </div>
-
         ) : (
-
           <div className="admin-complaints-list">
-
             {filteredComplaints.map((item) => (
-
               <div
                 className="admin-card"
                 key={item._id}
@@ -372,19 +387,14 @@ function Admin() {
                   navigate(`/complaint/${item._id}`)
                 }
               >
-
                 <div className="admin-card-top">
-
                   <div>
-                    <h3>
-                      {item.issueType}
-                    </h3>
+                    <h3>{item.issueType}</h3>
 
                     <p className="complaint-location">
                       📍 {item.location}
                     </p>
                   </div>
-
 
                   <span
                     className={`admin-status-badge ${getStatusClass(
@@ -393,38 +403,30 @@ function Admin() {
                   >
                     {item.status}
                   </span>
-
                 </div>
-
 
                 <p className="complaint-description">
                   📝 {item.description}
                 </p>
 
-
                 {item.image && (
                   <div className="admin-image-wrapper">
-
                     <img
-                      src={item.image}
-                      alt="Complaint"
+                      src={getImageUrl(item.image)}
+                      alt="Complaint evidence"
                       className="admin-complaint-image"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
                     />
-
                   </div>
                 )}
 
-
                 <div
                   className="status-section"
-                  onClick={(e) =>
-                    e.stopPropagation()
-                  }
+                  onClick={(e) => e.stopPropagation()}
                 >
-
-                  <label>
-                    Update Status:
-                  </label>
+                  <label>Update Status:</label>
 
                   <select
                     value={item.status}
@@ -438,38 +440,36 @@ function Admin() {
                       item.status
                     )}`}
                   >
-
-                    <option value="Pending">
-                      Pending
-                    </option>
-
+                    <option value="Pending">Pending</option>
                     <option value="In Progress">
                       In Progress
                     </option>
-
-                    <option value="Resolved">
-                      Resolved
-                    </option>
-
+                    <option value="Resolved">Resolved</option>
                   </select>
-
                 </div>
 
+                {item.status === "Resolved" && (
+                  <button
+                    type="button"
+                    className="remove-complaint-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      archiveComplaint(item._id);
+                    }}
+                  >
+                    <FaTrash />
+                    Remove Complaint
+                  </button>
+                )}
 
                 <div className="view-details-text">
                   View complaint details →
                 </div>
-
               </div>
-
             ))}
-
           </div>
-
         )}
-
       </div>
-
     </div>
   );
 }
