@@ -21,27 +21,64 @@ function Admin() {
   const [statusFilter, setStatusFilter] = useState("All");
 
   useEffect(() => {
-    fetchComplaints();
-  }, []);
+    const token = sessionStorage.getItem("adminToken");
 
-  const fetchComplaints = async () => {
+    if (!token) {
+      navigate("/admin-login", { replace: true });
+      return;
+    }
+
+    fetchComplaints(token);
+  }, [navigate]);
+
+  const fetchComplaints = async (token = sessionStorage.getItem("adminToken")) => {
+    if (!token) {
+      navigate("/admin-login", { replace: true });
+      return;
+    }
+
     try {
       const response = await axios.get(
-        "http://localhost:5000/api/complaints"
+        "http://localhost:5000/api/complaints",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
 
       setComplaints(response.data.data || []);
     } catch (error) {
       console.error("❌ Error fetching complaints:", error);
+
+      if (error.response?.status === 401 || error.response?.status === 403) {
+        sessionStorage.removeItem("adminToken");
+        sessionStorage.removeItem("admin");
+        navigate("/admin-login", { replace: true });
+      } else {
+        alert("Failed to load complaints.");
+      }
     }
   };
 
   const updateStatus = async (id, status) => {
+    const token = sessionStorage.getItem("adminToken");
+
+    if (!token) {
+      navigate("/admin-login", { replace: true });
+      return;
+    }
+
     try {
       const response = await axios.put(
         `http://localhost:5000/api/complaints/${id}/status`,
         {
           status: status,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         }
       );
 
@@ -60,7 +97,13 @@ function Admin() {
     } catch (error) {
       console.error("❌ Status update failed:", error);
 
-      alert("Failed to update complaint status.");
+      if (error.response?.status === 401 || error.response?.status === 403) {
+        sessionStorage.removeItem("adminToken");
+        sessionStorage.removeItem("admin");
+        navigate("/admin-login", { replace: true });
+      } else {
+        alert("Failed to update complaint status.");
+      }
     }
   };
 
@@ -137,7 +180,7 @@ function Admin() {
 
         <button
           className="admin-refresh-btn"
-          onClick={fetchComplaints}
+          onClick={() => fetchComplaints()}
         >
           ↻ Refresh
         </button>

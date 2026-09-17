@@ -1,12 +1,23 @@
 const Admin = require("../models/Admin");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const speakeasy = require("speakeasy");
 
 const loginAdmin = async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { username, password, otp } = req.body;
 
+    // Validate username and password
+    if (!username || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Username and password are required",
+      });
+    }
+
+    // Find admin
     const admin = await Admin.findOne({
-      username,
-      password,
+      username: username.trim(),
     });
 
     if (!admin) {
@@ -16,15 +27,75 @@ const loginAdmin = async (req, res) => {
       });
     }
 
+    // Verify password
+    const isPasswordValid = await bcrypt.compare(
+      password,
+      admin.password
+    );
+
+    if (!isPasswordValid) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid Credentials",
+      });
+    }
+
+    // MFA verification
+    if (admin.mfaEnabled) {
+      if (!otp) {
+        return res.status(401).json({
+          success: false,
+          mfaRequired: true,
+          message: "MFA verification required",
+        });
+      }
+
+      const isOtpValid = speakeasy.totp.verify({
+        secret: admin.mfaSecret,
+        encoding: "base32",
+        token: otp.trim(),
+        window: 1,
+      });
+
+      if (!isOtpValid) {
+        return res.status(401).json({
+          success: false,
+          mfaRequired: true,
+          message: "Invalid MFA code",
+        });
+      }
+    }
+
+    // Create JWT ONLY after password + MFA verification
+    const token = jwt.sign(
+      {
+        id: admin._id,
+        username: admin.username,
+        role: admin.role,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "2h",
+      }
+    );
+
     res.json({
       success: true,
-      admin,
+      message: "Admin login successful",
+      token,
+      admin: {
+        id: admin._id,
+        username: admin.username,
+        name: admin.name,
+        role: admin.role,
+      },
     });
-
   } catch (error) {
+    console.error("Admin login error:", error);
+
     res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Server error during admin login",
     });
   }
 };
