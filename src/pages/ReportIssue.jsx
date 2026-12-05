@@ -144,7 +144,6 @@ function ReportIssue() {
     }
 
     const canvas = document.createElement("canvas");
-
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
 
@@ -316,7 +315,7 @@ function ReportIssue() {
       formData.append("image", image);
 
       const response = await axios.post(
-        "http://localhost:5000/api/complaints",
+        `${import.meta.env.VITE_API_URL}/api/complaints`,
         formData
       );
 

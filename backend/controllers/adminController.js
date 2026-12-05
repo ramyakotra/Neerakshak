@@ -1,5 +1,5 @@
+
 const Admin = require("../models/Admin");
-const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const speakeasy = require("speakeasy");
 
@@ -15,25 +15,23 @@ const loginAdmin = async (req, res) => {
       });
     }
 
-    // Find admin
-    const admin = await Admin.findOne({
-      username: username.trim(),
-    });
-
-    if (!admin) {
+    // Verify common admin username and password
+    if (
+      username.trim() !== process.env.ADMIN_USERNAME ||
+      password !== process.env.ADMIN_PASSWORD
+    ) {
       return res.status(401).json({
         success: false,
         message: "Invalid Credentials",
       });
     }
 
-    // Verify password
-    const isPasswordValid = await bcrypt.compare(
-      password,
-      admin.password
-    );
+    // Find existing admin record for MFA verification
+    const admin = await Admin.findOne({
+      username: process.env.ADMIN_USERNAME,
+    });
 
-    if (!isPasswordValid) {
+    if (!admin) {
       return res.status(401).json({
         success: false,
         message: "Invalid Credentials",

@@ -75,7 +75,7 @@ function CitizenRegister() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/users/register",
+        `${import.meta.env.VITE_API_URL}/api/users/register`,
         {
           firstName: firstName.trim(),
           lastName: lastName.trim(),
@@ -90,12 +90,12 @@ function CitizenRegister() {
 
       alert("Registration successful! Welcome to NeeRakshak!");
 
-localStorage.setItem(
-  "user",
-  JSON.stringify(response.data.data)
-);
+      localStorage.setItem(
+        "user",
+        JSON.stringify(response.data.data)
+      );
 
-navigate("/home");
+      navigate("/home");
 
     } catch (error) {
       console.error("REGISTER ERROR:", error);

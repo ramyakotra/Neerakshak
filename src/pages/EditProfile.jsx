@@ -60,7 +60,7 @@ function EditProfile() {
 
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/users/${user.id}`,
+        `${import.meta.env.VITE_API_URL}/api/users/${user.id}`,
         {
           firstName: firstName.trim(),
           lastName: lastName.trim(),
@@ -71,7 +71,6 @@ function EditProfile() {
 
       const updatedUser = response.data.data;
 
-      // Update browser storage
       localStorage.setItem(
         "user",
         JSON.stringify(updatedUser)

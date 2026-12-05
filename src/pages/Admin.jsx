@@ -8,7 +8,6 @@ import {
   FaSearch,
   FaClipboardList,
   FaCheckCircle,
-  FaTrash,
 } from "react-icons/fa";
 
 import { MdPendingActions } from "react-icons/md";
@@ -42,7 +41,7 @@ function Admin() {
 
     try {
       const response = await axios.get(
-        "http://localhost:5000/api/complaints",
+        `${import.meta.env.VITE_API_URL}/api/complaints`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -77,7 +76,7 @@ function Admin() {
 
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/complaints/${id}/status`,
+        `${import.meta.env.VITE_API_URL}/api/complaints/${id}/status`,
         {
           status: status,
         },
@@ -116,59 +115,6 @@ function Admin() {
     }
   };
 
-  const archiveComplaint = async (id) => {
-    const token = sessionStorage.getItem("adminToken");
-
-    if (!token) {
-      navigate("/admin-login", { replace: true });
-      return;
-    }
-
-    const confirmed = window.confirm(
-      "Remove this resolved complaint from the Admin Dashboard?"
-    );
-
-    if (!confirmed) {
-      return;
-    }
-
-    try {
-      const response = await axios.put(
-        `http://localhost:5000/api/complaints/${id}/archive`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      console.log("✅ Complaint archived:", response.data);
-
-      setComplaints((currentComplaints) =>
-        currentComplaints.filter(
-          (complaint) => complaint._id !== id
-        )
-      );
-    } catch (error) {
-      console.error("❌ Complaint archive failed:", error);
-
-      if (
-        error.response?.status === 401 ||
-        error.response?.status === 403
-      ) {
-        sessionStorage.removeItem("adminToken");
-        sessionStorage.removeItem("admin");
-        navigate("/admin-login", { replace: true });
-      } else {
-        alert(
-          error.response?.data?.message ||
-            "Failed to remove complaint."
-        );
-      }
-    }
-  };
-
   const getStatusClass = (status) => {
     if (status === "Pending") {
       return "status-pending";
@@ -198,10 +144,10 @@ function Admin() {
     }
 
     if (image.startsWith("/")) {
-      return `http://localhost:5000${image}`;
+      return `${import.meta.env.VITE_API_URL}${image}`;
     }
 
-    return `http://localhost:5000/uploads/${image}`;
+    return `${import.meta.env.VITE_API_URL}/uploads/${image}`;
   };
 
   const totalComplaints = complaints.length;
@@ -447,20 +393,6 @@ function Admin() {
                     <option value="Resolved">Resolved</option>
                   </select>
                 </div>
-
-                {item.status === "Resolved" && (
-                  <button
-                    type="button"
-                    className="remove-complaint-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      archiveComplaint(item._id);
-                    }}
-                  >
-                    <FaTrash />
-                    Remove Complaint
-                  </button>
-                )}
 
                 <div className="view-details-text">
                   View complaint details →

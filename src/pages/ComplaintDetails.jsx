@@ -20,7 +20,7 @@ function ComplaintDetails() {
       setLoading(true);
 
       const response = await axios.get(
-        "http://localhost:5000/api/complaints"
+        `${import.meta.env.VITE_API_URL}/api/complaints`
       );
 
       const complaints = response.data.data || [];
@@ -59,7 +59,7 @@ function ComplaintDetails() {
       setUpdating(true);
 
       const response = await axios.put(
-        `http://localhost:5000/api/complaints/${complaint._id}/status`,
+        `${import.meta.env.VITE_API_URL}/api/complaints/${complaint._id}/status`,
         {
           status: newStatus,
         }
@@ -240,7 +240,6 @@ function ComplaintDetails() {
           </span>
 
         </div>
-
 
         {/* ================= IMAGE ================= */}
 
