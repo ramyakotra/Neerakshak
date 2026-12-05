@@ -1,21 +1,16 @@
+const cloudinary = require("../cloudinary");
 const Complaint = require("../models/Complaint");
 
 // =========================================================
 // CREATE COMPLAINT
 // =========================================================
 
+// CREATE COMPLAINT
 const createComplaint = async (req, res) => {
   try {
-    console.log("🔥 POST request received!");
-    console.log("Body:", req.body);
-    console.log("File:", req.file);
+    console.log("POST request received!");
 
-    const {
-      userId,
-      issueType,
-      location,
-      description,
-    } = req.body;
+    const { userId, issueType, location, description } = req.body;
 
     if (!userId) {
       return res.status(400).json({
@@ -31,7 +26,22 @@ const createComplaint = async (req, res) => {
       });
     }
 
-    const imagePath = `/uploads/${req.file.filename}`;
+    const uploadResult = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: "neerakshak/complaints",
+          resource_type: "image",
+        },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        }
+      );
+
+      stream.end(req.file.buffer);
+    });
+
+    const imagePath = uploadResult.secure_url;
 
     const complaint = await Complaint.create({
       userId,
@@ -41,18 +51,15 @@ const createComplaint = async (req, res) => {
       image: imagePath,
     });
 
-    console.log("✅ Complaint saved!");
-    console.log("👤 Complaint owner:", userId);
-    console.log("🖼️ Image:", imagePath);
+    console.log("Complaint saved successfully!");
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       data: complaint,
     });
   } catch (error) {
-    console.error("❌ CREATE ERROR:", error.message);
-
-    res.status(500).json({
+    console.error("CREATE ERROR:", error);
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
